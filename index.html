@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IELTS Practice Test - Free</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f5f5f5;
+        }
+        
+        .header {
+            background-color: #0066cc;
+            color: white;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .timer {
+            font-size: 24px;
+            font-weight: bold;
+        }
+        
+        .main-container {
+            display: flex;
+            height: calc(100vh - 120px);
+        }
+        
+        .passage-side {
+            width: 50%;
+            background-color: white;
+            padding: 30px;
+            overflow-y: auto;
+            border-right: 2px solid #ddd;
+        }
+        
+        .questions-side {
+            width: 50%;
+            background-color: #fafafa;
+            padding: 30px;
+            overflow-y: auto;
+        }
+        
+        .passage-title {
+            font-size: 22px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            color: #0066cc;
+        }
+        
+        .passage-text {
+            line-height: 1.8;
+            font-size: 16px;
+            text-align: justify;
+        }
+        
+        .passage-text p {
+            margin-bottom: 15px;
+        }
+        
+        .question-block {
+            background-color: white;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 5px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .question-text {
+            font-size: 16px;
+            margin-bottom: 15px;
+            font-weight: 500;
+        }
+        
+        .answer-option {
+            display: block;
+            padding: 12px;
+            margin-bottom: 10px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .answer-option:hover {
+            background-color: #e6f2ff;
+            border-color: #0066cc;
+        }
+        
+        .answer-option input {
+            margin-right: 10px;
+        }
+        
+        .answer-input {
+            width: 100%;
+            padding: 10px;
+            font-size: 16px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+        }
+        
+        .footer {
+            background-color: #333;
+            color: white;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .btn {
+            padding: 10px 30px;
+            font-size: 16px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        
+        .btn-primary {
+            background-color: #0066cc;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background-color: #0052a3;
+        }
+        
+        .result-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.8);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+        
+        .result-content {
+            background-color: white;
+            padding: 40px;
+            border-radius: 10px;
+            text-align: center;
+            max-width: 500px;
+        }
+        
+        .band-score {
+            font-size: 72px;
+            font-weight: bold;
+            color: #0066cc;
+            margin: 20px 0;
+        }
+        
+        .highlight {
+            background-color: yellow;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>IELTS Reading Practice Test</h1>
+        <div class="timer" id="timer">60:00</div>
+    </div>
+    
+    <div class="main-container">
+        <div class="passage-side">
+            <div class="passage-title">Reading Passage 1</div>
+            <div class="passage-text" id="passage">
+                <p><strong>The History of Coffee</strong></p>
+                
+                <p>Coffee is one of the world's most beloved beverages, consumed by millions of people every day. The story of coffee begins in the ancient coffee forests of Ethiopia. Legend has it that a goat herder named Kaldi first discovered the potential of these beloved beans. Kaldi noticed that after eating the berries from a certain tree, his goats became so energetic that they did not want to sleep at night.</p>
+                
+                <p>Kaldi reported his findings to the abbot of the local monastery, who made a drink with the berries and found that it kept him alert through the long hours of evening prayer. The abbot shared his discovery with the other monks at the monastery, and knowledge of the energizing berries began to spread.</p>
+                
+                <p>As word moved east and coffee reached the Arabian Peninsula, it began a journey which would bring these beans across the globe. Coffee cultivation and trade began on the Arabian Peninsula. By the 15th century, coffee was being grown in the Yemeni district of Arabia and by the 16th century it was known in Persia, Egypt, Syria, and Turkey.</p>
+                
+                <p>Coffee was not only enjoyed in homes, but also in the many public coffee houses — called qahveh khaneh — which began to appear in cities across the Near East. The popularity of the coffee houses was unequaled and people frequented them for all kinds of social activity. Not only did the patrons drink coffee and engage in conversation, but they also listened to music, watched performers, played chess and kept current on the news.</p>
+                
+                <p>European travelers to the Near East brought back stories of an unusual dark black beverage. By the 17th century, coffee had made its way to Europe and was becoming popular across the continent. Some people reacted to this new beverage with suspicion or fear, calling it the "bitter invention of Satan." The local clergy condemned coffee when it came to Venice in 1615. The controversy was so great that Pope Clement VIII was asked to intervene. He decided to taste the beverage for himself before making a decision, and found the drink so satisfying that he gave it papal approval.</p>
+                
+                <p>Despite such controversy, coffee houses were quickly becoming centers of social activity and communication in the major cities of England, Austria, France, Germany and Holland. In England "penny universities" sprang up, so called because for the price of a penny one could purchase a cup of coffee and engage in stimulating conversation.</p>
+            </div>
+        </div>
+        
+        <div class="questions-side">
+            <div class="question-block">
+                <div class="question-text">1. According to the passage, who first discovered coffee?</div>
+                <label class="answer-option">
+                    <input type="radio" name="q1" value="A">
+                    A) An Ethiopian monk
+                </label>
+                <label class="answer-option">
+                    <input type="radio" name="q1" value="B">
+                    B) A goat herder named Kaldi
+                </label>
+                <label class="answer-option">
+                    <input type="radio" name="q1" value="C">
+                    C) Arabian traders
+                </label>
+                <label class="answer-option">
+                    <input type="radio" name="q1" value="D">
+                    D) European travelers
+                </label>
+            </div>
+            
+            <div class="question-block">
+                <div class="question-text">2. Coffee houses in the Near East were called:</div>
+                <input type="text" class="answer-input" id="q2" placeholder="Type your answer here">
+            </div>
+            
+            <div class="question-block">
+                <div class="question-text">3. In which century did coffee reach Europe?</div>
+                <label class="answer-option">
+                    <input type="radio" name="q3" value="A">
+                    A) 15th century
+                </label>
+                <label class="answer-option">
+                    <input type="radio" name="q3" value="B">
+                    B) 16th century
+                </label>
+                <label class="answer-option">
+                    <input type="radio" name="q3" value="C">
+                    C) 17th century
+                </label>
+                <label class="answer-option">
+                    <input type="radio" name="q3" value="D">
+                    D) 18th century
+                </label>
+            </div>
+            
+            <div class="question-block">
+                <div class="question-text">4. Why were some English coffee houses called "penny universities"?</div>
+                <label class="answer-option">
+                    <input type="radio" name="q4" value="A">
+                    A) They were run by university professors
+                </label>
+                <label class="answer-option">
+                    <input type="radio" name="q4" value="B">
+                    B) They cost one penny and offered intellectual conversation
+                </label>
+                <label class="answer-option">
+                    <input type="radio" name="q4" value="C">
+                    C) Students could study there for free
+                </label>
+                <label class="answer-option">
+                    <input type="radio" name="q4" value="D">
+                    D) They were located near universities
+                </label>
+            </div>
+            
+            <div class="question-block">
+                <div class="question-text">5. True/False/Not Given: Pope Clement VIII initially rejected coffee.</div>
+                <label class="answer-option">
+                    <input type="radio" name="q5" value="A">
+                    A) True
+                </label>
+                <label class="answer-option">
+                    <input type="radio" name="q5" value="B">
+                    B) False
+                </label>
+                <label class="answer-option">
+                    <input type="radio" name="q5" value="C">
+                    C) Not Given
+                </label>
+            </div>
+        </div>
+    </div>
+    
+    <div class="footer">
+        <button class="btn btn-primary" onclick="showResults()">Submit Test</button>
+        <div>Question <span id="current">1</span> of 5</div>
+    </div>
+    
+    <div class="result-modal" id="resultModal">
+        <div class="result-content">
+            <h2>Your Results</h2>
+            <div class="band-score" id="bandScore">0.0</div>
+            <p id="resultText"></p>
+            <button class="btn btn-primary" onclick="location.reload()">Try Again</button>
+        </div>
+    </div>
+    
+    <script>
+        // Timer
+        let timeLeft = 3600; // 60 minutes
+        const timerEl = document.getElementById('timer');
+        
+        setInterval(() => {
+            timeLeft--;
+            let minutes = Math.floor(timeLeft / 60);
+            let seconds = timeLeft % 60;
+            timerEl.textContent = `${minutes}:${seconds.toString().padStart(2, '0')}`;
+            
+            if (timeLeft <= 0) {
+                showResults();
+            }
+        }, 1000);
+        
+        // Highlight text
+        document.getElementById('passage').addEventListener('mouseup', function() {
+            let selection = window.getSelection();
+            if (selection.toString().length > 0) {
+                let span = document.createElement('span');
+                span.className = 'highlight';
+                let range = selection.getRangeAt(0);
+                range.surroundContents(span);
+            }
+        });
+        
+        // Answers
+        const answers = {
+            q1: 'B',
+            q2: 'qahveh khaneh',
+            q3: 'C',
+            q4: 'B',
+            q5: 'B'
+        };
+        
+        function showResults() {
+            let score = 0;
+            
+            // Q1
+            if (document.querySelector('input[name="q1"]:checked')?.value === answers.q1) score++;
+            
+            // Q2
+            let q2Answer = document.getElementById('q2').value.toLowerCase().trim();
+            if (q2Answer.includes('qahveh khaneh') || q2Answer.includes('qahveh') || q2Answer.includes('khaneh')) score++;
+            
+            // Q3
+            if (document.querySelector('input[name="q3"]:checked')?.value === answers.q3) score++;
+            
+            // Q4
+            if (document.querySelector('input[name="q4"]:checked')?.value === answers.q4) score++;
+            
+            // Q5
+            if (document.querySelector('input[name="q5"]:checked')?.value === answers.q5) score++;
+            
+            // Calculate band score
+            let bandScore;
+            if (score === 5) bandScore = 9.0;
+            else if (score === 4) bandScore = 7.5;
+            else if (score === 3) bandScore = 6.0;
+            else if (score === 2) bandScore = 5.0;
+            else bandScore = 4.0;
+            
+            document.getElementById('bandScore').textContent = bandScore;
+            document.getElementById('resultText').textContent = `You answered ${score} out of 5 questions correctly.`;
+            document.getElementById('resultModal').style.display = 'flex';
+        }
+    </script>
+</body>
+</html>
